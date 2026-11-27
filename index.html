@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>personal visiting card · modern</title>
+  <!-- google fonts: inter for clean look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- font awesome icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #e9f0f5 0%, #dbe4ec 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 1.5rem;
+    }
+
+    /* card container – subtle floating effect */
+    .v-card {
+      max-width: 700px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2.25rem;
+      box-shadow: 0 30px 50px -20px rgba(0, 20, 30, 0.25), 
+                  0 10px 25px -8px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .v-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 40px 60px -18px rgba(0, 30, 40, 0.3);
+    }
+
+    /* left side – avatar & name */
+    .card-left {
+      flex: 1 1 240px;
+      background: #f9fcff;
+      padding: 2rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-right: 1px solid rgba(0, 70, 100, 0.08);
+    }
+
+    .avatar-frame {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2c5f7e, #1b3b4f);
+      padding: 4px;
+      box-shadow: 0 12px 18px -6px rgba(0, 50, 70, 0.2);
+      margin-bottom: 1.25rem;
+      transition: transform 0.25s;
+    }
+
+    .avatar-frame:hover {
+      transform: scale(1.02);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 3px solid white;
+      background: #d9e6f0;
+    }
+
+    /* fallback if image missing: initials */
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #2c5f7e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.4rem;
+      font-weight: 500;
+      color: white;
+      letter-spacing: 1px;
+      border: 3px solid white;
+    }
+
+    .name {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #0b2a3b;
+      margin-bottom: 0.25rem;
+    }
+
+    .title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #387b9c;
+      background: #e3f0f8;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      letter-spacing: 0.2px;
+      margin-top: 0.25rem;
+      border: 1px solid rgba(56, 123, 156, 0.15);
+    }
+
+    .card-right {
+      flex: 2 1 340px;
+      padding: 2rem 2rem 2rem 1.8rem;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .bio {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #2c404e;
+      margin-bottom: 1.8rem;
+      font-weight: 400;
+      border-left: 4px solid #87b9d4;
+      padding-left: 1.2rem;
+      font-style: normal;
+      background: #fafdff;
+      padding: 0.9rem 1.2rem;
+      border-radius: 0 16px 16px 0;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.98rem;
+      color: #1b3b4f;
+      transition: transform 0.2s ease;
+    }
+
+    .contact-item:hover {
+      transform: translateX(5px);
+    }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      background: #eef4fa;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1f6390;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      transition: background 0.2s, color 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .contact-item:hover .contact-icon {
+      background: #1f6390;
+      color: white;
+    }
+
+    .contact-text {
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .contact-text a {
+      color: #1b3b4f;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-text a:hover {
+      color: #1f6390;
+      text-decoration: underline;
+    }
+
+    /* subtle divider */
+    .divider {
+      height: 1px;
+      background: radial-gradient(circle, #b3cfdf 30%, transparent 80%);
+      margin: 1.4rem 0 1.1rem 0;
+      opacity: 0.6;
+    }
+
+    /* social icons row */
+    .social-row {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      background: #f2f7fc;
+      border-radius: 50%;
+      color: #2b5d7a;
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(43, 93, 122, 0.1);
+    }
+
+    .social-link:hover {
+      background: #2b5d7a;
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 14px -6px rgba(43, 93, 122, 0.35);
+    }
+
+    /* responsiveness */
+    @media (max-width: 520px) {
+      .v-card {
+        border-radius: 1.8rem;
+        flex-direction: column;
+      }
+
+      .card-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 70, 100, 0.08);
+        padding: 1.8rem 1.5rem;
+      }
+
+      .card-right {
+        padding: 1.8rem 1.5rem;
+      }
+
+      .avatar-frame {
+        width: 120px;
+        height: 120px;
+      }
+
+      .name {
+        font-size: 1.7rem;
+      }
+    }
+
+    /* optional photo fallback — hide initials if image present */
+    .avatar-fallback {
+      display: none;
+    }
+
+    /* show fallback if no image src (by checking via JS, but simpler: we'll set src via JS) */
+    /* we'll handle in JS: if image loads error, show fallback */
+    /* but for pure CSS if no image: we keep both, but js removes image if missing */
+  </style>
+</head>
+<body>
+
+  <div class="v-card">
+
+    <!-- left panel: avatar + name + title -->
+    <div class="card-left">
+      <div class="avatar-frame" id="avatarFrame">
+        <!-- image will be inserted via js, fallback inside -->
+        <div class="avatar-fallback" id="avatarFallback">AJ</div>
+        <img src="" alt="profile photo" class="avatar" id="profileImage" style="display: none;">
+      </div>
+      <h1 class="name">Alex Jordan</h1>
+      <div class="title">Product Designer</div>
+    </div>
+
+    <!-- right panel: bio, contacts, socials -->
+    <div class="card-right">
+      <div class="bio">
+        Crafting intuitive digital experiences with a focus on clarity & human connection. Based in Berlin.
+      </div>
+
+      <ul class="contact-list">
+        <!-- phone -->
+        <li class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+          <div class="contact-text"><a href="tel:+493012345678">+49 30 1234 5678</a></div>
+        </li>
+        <!-- email -->
+        <li class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-text"><a href="mailto:alex.jordan@studio.design">alex.jordan@studio.design</a></div>
+        </li>
+        <!-- website -->
+        <li class="contact-item">
+          <div class="contact-icon"><i class="fas fa-globe"></i></div>
+          <div class="contact-text"><a href="#" target="_blank">alexjordan.design</a></div>
+        </li>
+        <!-- location -->
+        <li class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-pin"></i></div>
+          <div class="contact-text">Berlin, Germany</div>
+        </li>
+      </ul>
+
+      <div class="divider"></div>
+
+      <!-- social links -->
+      <div class="social-row">
+        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-link" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+        <a href="#" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---- configuration: set your image URL here ----
+      const PROFILE_IMAGE_URL = ""; // leave empty to use initials "AJ"
+
+      const img = document.getElementById('profileImage');
+      const fallback = document.getElementById('avatarFallback');
+      const frame = document.getElementById('avatarFrame');
+
+      // if image url provided, try to load it
+      if (PROFILE_IMAGE_URL && PROFILE_IMAGE_URL.trim() !== '') {
+        img.src = PROFILE_IMAGE_URL;
+        img.style.display = 'block';
+        fallback.style.display = 'none';
+
+        // if image fails to load, revert to fallback
+        img.onerror = function() {
+          img.style.display = 'none';
+          fallback.style.display = 'flex';
+          // also remove broken src to avoid icon
+          img.src = '';
+        };
+      } else {
+        // no image url: show fallback with initials
+        img.style.display = 'none';
+        fallback.style.display = 'flex';
+      }
+
+      // optional: allow fallback initials to be dynamic based on name, but we already hardcoded "AJ"
+      // you can change the fallback text in HTML directly.
+    })();
+  </script>
+
+  <!-- note: you can replace the fallback initials in the HTML (avatarFallback) 
+       and also remove the image src if needed. -->
+</body>
+</html>
